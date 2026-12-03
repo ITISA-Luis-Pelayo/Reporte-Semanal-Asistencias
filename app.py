@@ -473,6 +473,7 @@ if archivo is not None:
                 mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
                 type="primary",
                 use_container_width=True,
+                key="btn_xlsx",
             )
         with col2:
             csv_bytes = reporte.to_csv(index=False).encode("utf-8-sig")
@@ -482,16 +483,8 @@ if archivo is not None:
                 file_name=f"{nombre_base}.csv",
                 mime="text/csv",
                 use_container_width=True,
+                key="btn_csv",
             )
-
-        csv_bytes = reporte.to_csv(index=False).encode("utf-8-sig")
-        st.download_button(
-            label="Descargar copia en CSV",
-            data=csv_bytes,
-            file_name=f"{nombre_base}.csv",
-            mime="text/csv",
-            use_container_width=True,
-        )
 
     except Exception as e:
         st.error(f"Error al procesar el archivo: {e}")
